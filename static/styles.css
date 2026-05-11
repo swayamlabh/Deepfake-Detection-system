@@ -1,0 +1,125 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #09111f;
+  color: #edf4ff;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(27, 132, 255, 0.35), transparent 32rem),
+    linear-gradient(135deg, #09111f 0%, #101d33 100%);
+}
+
+.shell {
+  width: min(960px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+.hero {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  color: #7dd3fc;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 0.95;
+  margin-bottom: 1rem;
+}
+
+.lede {
+  color: #c7d2fe;
+  font-size: 1.2rem;
+  max-width: 760px;
+}
+
+.card,
+.alert {
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.25);
+  padding: 1.5rem;
+}
+
+.upload-card {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+label {
+  font-weight: 700;
+}
+
+input[type="file"] {
+  border: 1px dashed rgba(125, 211, 252, 0.6);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+button {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  border: 0;
+  border-radius: 999px;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 0.9rem 1.4rem;
+  width: fit-content;
+}
+
+.result-card {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.score {
+  color: #facc15;
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  margin: 0.5rem 0;
+}
+
+.features {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.features div {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+dt {
+  color: #c7d2fe;
+  text-transform: capitalize;
+}
+
+dd {
+  font-weight: 800;
+  margin: 0;
+}
