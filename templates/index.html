@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Deepfake Image Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">AI-assisted image forensics</p>
+        <h1>Deepfake Image Detection System</h1>
+        <p class="lede">
+          Upload an image to estimate manipulation risk using explainable forensic signals.
+          Use the output as a screening aid, not as a final authenticity verdict.
+        </p>
+      </section>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="alert" role="alert">
+            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form class="card upload-card" action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+        <label for="image">Choose image</label>
+        <input id="image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required>
+        <button type="submit">Analyze image</button>
+      </form>
+
+      {% if result %}
+        <section class="card result-card" aria-live="polite">
+          <div>
+            <p class="eyebrow">Detection result</p>
+            <h2>{{ result.label }}</h2>
+            <p class="score">{{ result.percentage }}%</p>
+            <p>Confidence: <strong>{{ result.confidence }}</strong></p>
+          </div>
+
+          <div>
+            <h3>Top forensic signals</h3>
+            <ul>
+              {% for explanation in result.explanations %}
+                <li>{{ explanation }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+
+          <div>
+            <h3>Feature breakdown</h3>
+            <dl class="features">
+              {% for name, value in result.features.items() %}
+                <div>
+                  <dt>{{ name.replace('_', ' ') }}</dt>
+                  <dd>{{ (value * 100) | round }}%</dd>
+                </div>
+              {% endfor %}
+            </dl>
+          </div>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
